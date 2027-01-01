@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useMemo } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import TabIcon from '../components/TabIcon';
 import TabLabel from '../components/TabLabel';
@@ -9,7 +10,7 @@ import { useBookings } from '../context/BookingContext';
 import { useTheme } from '../hooks/useTheme';
 import ProfileScreen from '../screens/ProfileScreen';
 import SavedScreen from '../screens/SavedScreen';
-import type { ColorTokens } from '../theme';
+import { iconSize, spacing, typography, type ColorTokens } from '../theme';
 import CarsNavigator from './CarsNavigator';
 import MyBookingsNavigator from './MyBookingsNavigator';
 import type { RootTabParamList } from './types';
@@ -38,7 +39,12 @@ const tab = (label: string, icon: IconName, focusedIcon: IconName) => ({
  */
 export default function RootNavigator() {
   const { colors } = useTheme();
-  const styles = useMemo(() => createStyles(colors), [colors]);
+  const { fontScale } = useWindowDimensions();
+  const { bottom } = useSafeAreaInsets();
+  const styles = useMemo(
+    () => createStyles(colors, fontScale, bottom),
+    [colors, fontScale, bottom]
+  );
   const { records } = useBookings();
   const failed = records.filter((record) => record.booking.syncStatus === 'failed').length;
 
@@ -48,6 +54,7 @@ export default function RootNavigator() {
         headerShown: false,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
+        tabBarLabelPosition: fontScale > 1 ? 'below-icon' : undefined,
         tabBarStyle: styles.tabBar,
         tabBarBadgeStyle: styles.badge,
       }}
@@ -82,9 +89,15 @@ export default function RootNavigator() {
   );
 }
 
-const createStyles = (colors: ColorTokens) =>
+const createStyles = (colors: ColorTokens, fontScale: number, bottom: number) =>
   StyleSheet.create({
     tabBar: {
+      // A custom height includes the safe area. Allow space for the icon, scaled line,
+      // selection indicator and the tab item's padding. Keep native sizing at normal scale.
+      height:
+        fontScale > 1
+          ? bottom + iconSize.md + Math.ceil(typography.label.lineHeight * fontScale) + spacing.xl
+          : undefined,
       backgroundColor: colors.surface,
       borderTopColor: colors.hairline,
     },

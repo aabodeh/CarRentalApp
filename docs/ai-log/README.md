@@ -3,6 +3,8 @@
 The course requires every significant AI interaction to be disclosed and logged. This folder is
 that log, kept as notes in git so its history is reviewable.
 
+Moha designed this Markdown logging system and was the only team member who used it to record AI work for CarRentalApp.
+
 ## Workflow
 
 1. Did AI produce or change something that ended up in the repo? Then it needs an entry.
@@ -25,25 +27,28 @@ before the deadline.
 
 ## Index — interactions
 
-Chronological. A-001 to A-007 are from 2026-09-22; A-008 to A-010 are from 2026-09-28; A-011 and A-012 are from 2026-09-29; A-013 and A-014 are from 2026-09-30; A-015 is from 2026-10-02.
+Chronological. A-001 to A-007 are from 2026-09-22; A-008 to A-010 are from 2026-09-28; A-011 and A-012 are from 2026-09-29; A-013 and A-014 are from 2026-09-30; A-015 is from 2026-10-02. A-016 to A-018 are from 2027-01-01.
 
-| ID                                                  | Tool        | Mode    | Area | What                                                                                                                                          |
-| --------------------------------------------------- | ----------- | ------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [[A-001 course context and initial setup prompt]]   | Claude chat | chat    | docs | Course context from the Drive materials, repo review, drafting the setup prompt [[P1]]                                                        |
-| [[A-002 setup plan review]]                         | Claude chat | chat    | code | Reviewing Claude Code's setup plan before execution; produced [[P2]]                                                                          |
-| [[A-003 project setup scaffolding]]                 | Claude Code | agentic | code | Tooling, folder skeleton, AGENTS.md, this vault, CI ([PR #1](https://github.com/aabodeh/CarRentalApp/pull/1))                                 |
-| [[A-004 setup review and repo config prompt]]       | Claude chat | chat    | code | Reviewing the setup result; drafting [[P3]]                                                                                                   |
-| [[A-005 repo configuration and expo patch]]         | Claude Code | agentic | code | CI check, branch protection handoff, expo patch ([PR #2](https://github.com/aabodeh/CarRentalApp/pull/2))                                     |
-| [[A-006 ai log backfill prompt]]                    | Claude chat | chat    | docs | Drafting the backfill prompt [[P4]]                                                                                                           |
-| [[A-007 ai log backfill]]                           | Claude Code | agentic | docs | This chronological backfill ([PR #3](https://github.com/aabodeh/CarRentalApp/pull/3))                                                         |
-| [[A-008 domain types design system and dummy data]] | Claude Code | agentic | code | PR 1 foundation: types, tokens, a11y rules, dummy cars ([PR #4](https://github.com/aabodeh/CarRentalApp/pull/4))                              |
-| [[A-009 car repository hook and list screen]]       | Claude Code | agentic | code | Car list: repository, hooks, motion, a11y ([PR #5](https://github.com/aabodeh/CarRentalApp/pull/5))                                           |
-| [[A-010 details booking flow and context]]          | Claude Code | agentic | code | Details, booking form, BookingContext ([PR #6](https://github.com/aabodeh/CarRentalApp/pull/6))                                               |
-| [[A-011 api offline cache and banner]]              | Claude Code | agentic | code | API client, offline cache (K1), offline banner ([PR #7](https://github.com/aabodeh/CarRentalApp/pull/7))                                      |
-| [[A-012 retry queue my bookings and tabs]]          | Claude Code | agentic | code | Retry queue (K2), My bookings, tabs, toast (K3) ([PR #9](https://github.com/aabodeh/CarRentalApp/pull/9))                                     |
-| [[A-013 hand-in preparation]]                       | Claude Code | agentic | docs | Hand-in: README, requirements table, report notes, video script ([PR #10](https://github.com/aabodeh/CarRentalApp/pull/10))                   |
-| [[A-014 ux depth profile favourites filters]]       | Claude Code | agentic | code | Icon tabs, profile + prefill, favourites, list search and filters ([PR #11](https://github.com/aabodeh/CarRentalApp/pull/11))                 |
-| [[A-015 booking details code and qr]]               | Claude Code | agentic | code | Booking details from My bookings, with a code and QR once confirmed (part 1 of 3) ([PR #12](https://github.com/aabodeh/CarRentalApp/pull/12)) |
+| ID                                                  | Tool        | Mode    | Area    | What                                                                                                                                          |
+| --------------------------------------------------- | ----------- | ------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [[A-001 course context and initial setup prompt]]   | Claude chat | chat    | docs    | Course context from the Drive materials, repo review, drafting the setup prompt [[P1]]                                                        |
+| [[A-002 setup plan review]]                         | Claude chat | chat    | code    | Reviewing Claude Code's setup plan before execution; produced [[P2]]                                                                          |
+| [[A-003 project setup scaffolding]]                 | Claude Code | agentic | code    | Tooling, folder skeleton, AGENTS.md, this vault, CI ([PR #1](https://github.com/aabodeh/CarRentalApp/pull/1))                                 |
+| [[A-004 setup review and repo config prompt]]       | Claude chat | chat    | code    | Reviewing the setup result; drafting [[P3]]                                                                                                   |
+| [[A-005 repo configuration and expo patch]]         | Claude Code | agentic | code    | CI check, branch protection handoff, expo patch ([PR #2](https://github.com/aabodeh/CarRentalApp/pull/2))                                     |
+| [[A-006 ai log backfill prompt]]                    | Claude chat | chat    | docs    | Drafting the backfill prompt [[P4]]                                                                                                           |
+| [[A-007 ai log backfill]]                           | Claude Code | agentic | docs    | This chronological backfill ([PR #3](https://github.com/aabodeh/CarRentalApp/pull/3))                                                         |
+| [[A-008 domain types design system and dummy data]] | Claude Code | agentic | code    | PR 1 foundation: types, tokens, a11y rules, dummy cars ([PR #4](https://github.com/aabodeh/CarRentalApp/pull/4))                              |
+| [[A-009 car repository hook and list screen]]       | Claude Code | agentic | code    | Car list: repository, hooks, motion, a11y ([PR #5](https://github.com/aabodeh/CarRentalApp/pull/5))                                           |
+| [[A-010 details booking flow and context]]          | Claude Code | agentic | code    | Details, booking form, BookingContext ([PR #6](https://github.com/aabodeh/CarRentalApp/pull/6))                                               |
+| [[A-011 api offline cache and banner]]              | Claude Code | agentic | code    | API client, offline cache (K1), offline banner ([PR #7](https://github.com/aabodeh/CarRentalApp/pull/7))                                      |
+| [[A-012 retry queue my bookings and tabs]]          | Claude Code | agentic | code    | Retry queue (K2), My bookings, tabs, toast (K3) ([PR #9](https://github.com/aabodeh/CarRentalApp/pull/9))                                     |
+| [[A-013 hand-in preparation]]                       | Claude Code | agentic | docs    | Hand-in: README, requirements table, report notes, video script ([PR #10](https://github.com/aabodeh/CarRentalApp/pull/10))                   |
+| [[A-014 ux depth profile favourites filters]]       | Claude Code | agentic | code    | Icon tabs, profile + prefill, favourites, list search and filters ([PR #11](https://github.com/aabodeh/CarRentalApp/pull/11))                 |
+| [[A-015 booking details code and qr]]               | Claude Code | agentic | code    | Booking details from My bookings, with a code and QR once confirmed (part 1 of 3) ([PR #12](https://github.com/aabodeh/CarRentalApp/pull/12)) |
+| [[A-016 guest checkout and saved vehicles]]         | Codex       | agentic | scope   | Resolve C10 and C11 in the Drive design document within 15 pages.                                                                             |
+| [[A-017 accessibility audit]]                       | Codex       | agentic | surface | Run the section 5.3 checks from macOS and record the results in Drive.                                                                        |
+| [[A-018 large text tab labels]]                     | Codex       | agentic | code    | Fix clipped Bookings and Profile labels at 200% without repeating the device audit.                                                           |
 
 ## Index — failures
 
